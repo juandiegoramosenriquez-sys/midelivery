@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block titulo %}Dashboard Admin{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">📊 Dashboard administrativo</h2>
+
+<!-- Tarjetas de stats -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary shadow-sm">
+            <div class="card-body">
+                <h6>👥 Usuarios</h6>
+                <h2 class="mb-0">{{ stats.usuarios }}</h2>
+                <small>{{ stats.clientes }} clientes · {{ stats.repartidores }} repartidores</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success shadow-sm">
+            <div class="card-body">
+                <h6>🏪 Restaurantes</h6>
+                <h2 class="mb-0">{{ stats.restaurantes_aprobados }}</h2>
+                <small>{{ stats.restaurantes_pendientes }} pendientes</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-warning shadow-sm">
+            <div class="card-body">
+                <h6>📦 Pedidos hoy</h6>
+                <h2 class="mb-0">{{ stats.pedidos_hoy }}</h2>
+                <small>{{ stats.pedidos_total }} en total</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-danger shadow-sm">
+            <div class="card-body">
+                <h6>💰 Ingresos hoy</h6>
+                <h2 class="mb-0">S/ {{ stats.ingresos_hoy }}</h2>
+                <small>Total: S/ {{ stats.ingresos_total }}</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gráficos -->
+<div class="row">
+    <div class="col-md-7 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>📈 Pedidos en los últimos 7 días</h5>
+                <canvas id="graficoDias"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-5 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>🏆 Top 5 restaurantes</h5>
+                <canvas id="graficoTop"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>📊 Estados de pedidos</h5>
+                <canvas id="graficoEstados"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>📝 Resumen</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between">Total usuarios <strong>{{ stats.usuarios }}</strong></li>
+                    <li class="list-group-item d-flex justify-content-between">Restaurantes aprobados <strong>{{ stats.restaurantes_aprobados }}</strong></li>
+                    <li class="list-group-item d-flex justify-content-between">Pedidos totales <strong>{{ stats.pedidos_total }}</strong></li>
+                    <li class="list-group-item d-flex justify-content-between">Calificaciones <strong>{{ stats.calificaciones }}</strong></li>
+                    <li class="list-group-item d-flex justify-content-between">Ingresos totales <strong class="text-success">S/ {{ stats.ingresos_total }}</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Gráfico de pedidos por día
+    new Chart(document.getElementById('graficoDias'), {
+        type: 'line',
+        data: {
+            labels: {{ dias|tojson }},
+            datasets: [{
+                label: 'Pedidos',
+                data: {{ valores_dia|tojson }},
+                borderColor: '#dc3545',
+                backgroundColor: 'rgba(220,53,69,0.2)',
+                tension: 0.3,
+                fill: true
+            }]
+        }
+    });
+
+    // Top restaurantes
+    new Chart(document.getElementById('graficoTop'), {
+        type: 'bar',
+        data: {
+            labels: {{ top_nombres|tojson }},
+            datasets: [{
+                label: 'Ventas (S/)',
+                data: {{ top_montos|tojson }},
+                backgroundColor: '#198754'
+            }]
+        },
+        options: { indexAxis: 'y' }
+    });
+
+    // Estados
+    const estados = {{ estados_count|tojson }};
+    new Chart(document.getElementById('graficoEstados'), {
+        type: 'doughnut',
+        data: {
+            labels: Object.keys(estados),
+            datasets: [{
+                data: Object.values(estados),
+                backgroundColor: ['#ffc107','#0dcaf0','#0d6efd','#6c757d','#198754','#dc3545']
+            }]
+        }
+    });
+</script>
+{% endblock %}

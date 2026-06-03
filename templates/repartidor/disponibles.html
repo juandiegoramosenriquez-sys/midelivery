@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Pedidos disponibles{% endblock %}
+
+{% block contenido %}
+<meta http-equiv="refresh" content="15">
+
+<h2 class="mb-4">🛵 Pedidos disponibles para recoger</h2>
+
+{% if pedidos %}
+<div class="row">
+    {% for p in pedidos %}
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm border-warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h5>Pedido #{{ p.id }}</h5>
+                    <span class="badge bg-primary">Listo para recoger</span>
+                </div>
+                <p class="mb-1"><strong>🏪 Restaurante:</strong> {{ p.restaurante_nombre }}</p>
+                <p class="mb-1"><strong>👤 Cliente:</strong> {{ p.cliente_nombre }}</p>
+                <p class="mb-1"><strong>📍 Entrega:</strong> {{ p.direccion }}</p>
+                <p class="mb-1"><strong>💰 Total:</strong> S/ {{ "%.2f"|format(p.total) }}</p>
+                <small class="text-muted">{{ p.fecha }}</small>
+                <div class="mt-3">
+                    <a href="{{ url_for('tomar_pedido', id=p.id) }}"
+                       class="btn btn-danger w-100"
+                       onclick="return confirm('¿Tomar este pedido?')">Tomar pedido 🛵</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info text-center py-4">
+    <h5>No hay pedidos disponibles ahora</h5>
+    <p class="mb-0">La página se actualiza automáticamente cada 15 segundos.</p>
+</div>
+{% endif %}
+{% endblock %}

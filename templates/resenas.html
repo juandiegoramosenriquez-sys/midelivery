@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}Reseñas - {{ restaurante.nombre }}{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-2">⭐ Reseñas de {{ restaurante.nombre }}</h2>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body text-center">
+        {% if stats.total > 0 %}
+            <h1 class="display-4 text-warning mb-0">
+                {{ stats.promedio }} <small class="text-muted fs-5">/ 5</small>
+            </h1>
+            <p>
+                {% for i in range(stats.promedio|int) %}⭐{% endfor %}
+                {% for i in range(5 - stats.promedio|int) %}☆{% endfor %}
+            </p>
+            <p class="text-muted mb-0">Basado en {{ stats.total }} reseña(s)</p>
+        {% else %}
+            <p class="text-muted mb-0">Este restaurante aún no tiene reseñas.</p>
+        {% endif %}
+    </div>
+</div>
+
+<a href="{{ url_for('ver_restaurante', id=restaurante.id) }}" class="btn btn-outline-danger mb-3">← Volver al menú</a>
+
+{% if resenas %}
+{% for r in resenas %}
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <strong>{{ r.cliente_nombre }}</strong>
+            <small class="text-muted">{{ r.fecha }}</small>
+        </div>
+        <div class="text-warning my-2">
+            {% for i in range(r.estrellas) %}⭐{% endfor %}
+            {% for i in range(5 - r.estrellas) %}☆{% endfor %}
+        </div>
+        {% if r.comentario %}<p class="mb-0">{{ r.comentario }}</p>{% endif %}
+    </div>
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

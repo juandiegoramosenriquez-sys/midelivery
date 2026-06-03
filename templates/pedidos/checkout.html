@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block titulo %}Checkout{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">💳 Finalizar pedido</h2>
+
+<div class="row">
+    <div class="col-md-7">
+        <form method="POST" class="card p-4 shadow-sm">
+            <h5>Datos de entrega</h5>
+            <div class="mb-3">
+                <label class="form-label">Dirección de entrega *</label>
+                <input type="text" name="direccion" class="form-control"
+                       value="{{ usuario.direccion or '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Método de pago</label>
+                <select name="metodo_pago" class="form-select">
+                    <option value="efectivo">💵 Efectivo</option>
+                    <option value="tarjeta">💳 Tarjeta (simulado)</option>
+                    <option value="yape">📱 Yape / Plin (simulado)</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Notas para el restaurante</label>
+                <textarea name="notas" class="form-control" rows="2"
+                          placeholder="Ej: sin cebolla, tocar el timbre..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-danger btn-lg">Confirmar pedido</button>
+        </form>
+    </div>
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Resumen</h5>
+                <p class="text-muted small">{{ restaurante.nombre }}</p>
+                <ul class="list-group list-group-flush mb-3">
+                    {% for item in carrito %}
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span>{{ item.cantidad }}× {{ item.nombre }}</span>
+                        <span>S/ {{ "%.2f"|format(item.precio * item.cantidad) }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <h4 class="text-danger d-flex justify-content-between">
+                    <span>TOTAL:</span>
+                    <span>S/ {{ "%.2f"|format(total) }}</span>
+                </h4>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

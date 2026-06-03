@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Mi restaurante{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">🏪 {% if restaurante %}Editar mi restaurante{% else %}Crear mi restaurante{% endif %}</h2>
+
+{% if restaurante and not restaurante.aprobado %}
+    <div class="alert alert-warning">⏳ Tu restaurante aún no ha sido aprobado por el admin.</div>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data" class="card p-4 shadow-sm">
+    <div class="mb-3">
+        <label class="form-label">Nombre del restaurante *</label>
+        <input type="text" name="nombre" class="form-control"
+               value="{{ restaurante.nombre if restaurante else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea name="descripcion" class="form-control" rows="3">{{ restaurante.descripcion if restaurante else '' }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Categoría *</label>
+        <select name="categoria" class="form-select" required>
+            <option value="">Selecciona...</option>
+            {% for cat in ["Pizzas","Hamburguesas","Sushi","Pollos","Postres","Bebidas","Otros"] %}
+                <option value="{{ cat }}" {% if restaurante and restaurante.categoria == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Dirección</label>
+        <input type="text" name="direccion" class="form-control"
+               value="{{ restaurante.direccion if restaurante else '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Logo / Imagen</label>
+        <input type="file" name="logo" class="form-control" accept="image/*">
+        {% if restaurante and restaurante.logo %}
+            <small>Actual: {{ restaurante.logo }}</small>
+        {% endif %}
+    </div>
+    <button type="submit" class="btn btn-danger">
+        {% if restaurante %}Guardar cambios{% else %}Crear restaurante{% endif %}
+    </button>
+</form>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Pedidos{% endblock %}
+
+{% block contenido %}
+<meta http-equiv="refresh" content="20">
+
+<h2 class="mb-4">📋 Pedidos recibidos</h2>
+
+{% if pedidos %}
+<table class="table table-striped align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th><th>Cliente</th><th>Total</th>
+            <th>Estado</th><th>Fecha</th><th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in pedidos %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.cliente_nombre }}</td>
+            <td>S/ {{ "%.2f"|format(p.total) }}</td>
+            <td>
+                {% if p.estado == 'pendiente' %}<span class="badge bg-warning text-dark">Pendiente</span>
+                {% elif p.estado == 'aceptado' %}<span class="badge bg-info">Aceptado</span>
+                {% elif p.estado == 'preparando' %}<span class="badge bg-primary">Preparando</span>
+                {% elif p.estado == 'en_camino' %}<span class="badge bg-secondary">En camino</span>
+                {% elif p.estado == 'entregado' %}<span class="badge bg-success">Entregado</span>
+                {% elif p.estado == 'cancelado' %}<span class="badge bg-danger">Cancelado</span>
+                {% endif %}
+            </td>
+            <td><small>{{ p.fecha }}</small></td>
+            <td><a href="{{ url_for('ver_pedido', id=p.id) }}" class="btn btn-sm btn-danger">Ver</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">Aún no hay pedidos.</div>
+{% endif %}
+{% endblock %}

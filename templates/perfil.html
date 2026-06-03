@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Mi perfil{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h2 class="mb-4">👤 Mi perfil</h2>
+                <p><strong>Nombre:</strong> {{ usuario.nombre }}</p>
+                <p><strong>Email:</strong> {{ usuario.email }}</p>
+                <p><strong>Rol:</strong> <span class="badge bg-danger">{{ usuario.rol }}</span></p>
+                <p><strong>Dirección:</strong> {{ usuario.direccion or "No registrada" }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

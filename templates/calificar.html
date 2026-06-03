@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block titulo %}Calificar pedido{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h2 class="mb-3">⭐ Calificar pedido #{{ pedido.id }}</h2>
+                <p class="text-muted">{{ pedido.restaurante_nombre }}</p>
+
+                <form method="POST">
+                    <div class="mb-4 text-center">
+                        <label class="form-label d-block mb-3">¿Cómo fue tu experiencia?</label>
+                        <div class="d-flex justify-content-center gap-2" id="estrellas">
+                            {% for n in [1,2,3,4,5] %}
+                            <label class="estrella" style="cursor:pointer;font-size:2.5rem;color:#ddd">
+                                <input type="radio" name="estrellas" value="{{ n }}" style="display:none">
+                                ★
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Comentario (opcional)</label>
+                        <textarea name="comentario" class="form-control" rows="4"
+                                  placeholder="Cuéntanos cómo estuvo..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100">Enviar calificación</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const estrellas = document.querySelectorAll('.estrella');
+    estrellas.forEach((est, i) => {
+        est.addEventListener('click', () => {
+            estrellas.forEach((e, j) => {
+                e.style.color = j <= i ? '#ffc107' : '#ddd';
+            });
+            est.querySelector('input').checked = true;
+        });
+    });
+</script>
+{% endblock %}

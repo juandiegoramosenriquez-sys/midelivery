@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Admin - Usuarios{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">👥 Gestión de usuarios</h2>
+
+<table class="table table-striped align-middle">
+    <thead class="table-dark">
+        <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+        {% for u in usuarios %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.nombre }}</td>
+            <td>{{ u.email }}</td>
+            <td><span class="badge bg-secondary">{{ u.rol }}</span></td>
+            <td>
+                {% if u.activo %}
+                    <span class="badge bg-success">Activo</span>
+                {% else %}
+                    <span class="badge bg-danger">Desactivado</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if u.id != session.usuario_id %}
+                    <a href="{{ url_for('toggle_usuario', id=u.id) }}"
+                       class="btn btn-sm {% if u.activo %}btn-warning{% else %}btn-success{% endif %}"
+                       onclick="return confirm('¿Cambiar estado de este usuario?')">
+                        {% if u.activo %}Desactivar{% else %}Activar{% endif %}
+                    </a>
+                {% else %}
+                    <small class="text-muted">(tú)</small>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

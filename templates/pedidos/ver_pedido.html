@@ -1,0 +1,130 @@
+{% extends "base.html" %} {% block titulo %}Pedido #{{ pedido.id }}{% endblock
+%} {% block contenido %}
+<meta http-equiv="refresh" content="15" />
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>📦 Pedido #{{ pedido.id }}</h2>
+  {% if pedido.estado == 'pendiente' %}<span
+    class="badge bg-warning text-dark fs-6"
+    >Pendiente</span
+  >
+  {% elif pedido.estado == 'aceptado' %}<span class="badge bg-info fs-6"
+    >Aceptado</span
+  >
+  {% elif pedido.estado == 'preparando' %}<span class="badge bg-primary fs-6"
+    >Preparando 👨‍🍳</span
+  >
+  {% elif pedido.estado == 'en_camino' %}<span class="badge bg-secondary fs-6"
+    >En camino 🛵</span
+  >
+  {% elif pedido.estado == 'entregado' %}<span class="badge bg-success fs-6"
+    >Entregado ✅</span
+  >
+  {% elif pedido.estado == 'cancelado' %}<span class="badge bg-danger fs-6"
+    >Cancelado ❌</span
+  >
+  {% endif %}
+</div>
+
+<div class="row">
+  <div class="col-md-7">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h5>Detalles</h5>
+        <p class="mb-1">
+          <strong>Restaurante:</strong> {{ pedido.restaurante_nombre }}
+        </p>
+        <p class="mb-1">
+          <strong>Cliente:</strong> {{ pedido.cliente_nombre }}
+        </p>
+        <p class="mb-1"><strong>Dirección:</strong> {{ pedido.direccion }}</p>
+        <p class="mb-1"><strong>Pago:</strong> {{ pedido.metodo_pago }}</p>
+        <p class="mb-1"><strong>Fecha:</strong> {{ pedido.fecha }}</p>
+        {% if pedido.notas %}
+        <p class="mb-0"><strong>Notas:</strong> {{ pedido.notas }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Productos</h5>
+        <table class="table mb-0">
+          {% for item in pedido.items %}
+          <tr>
+            <td>{{ item.cantidad }}× {{ item.nombre }}</td>
+            <td class="text-end">
+              S/ {{ "%.2f"|format(item.precio * item.cantidad) }}
+            </td>
+          </tr>
+          {% endfor %}
+          <tr class="table-light">
+            <td class="fw-bold">TOTAL</td>
+            <td class="text-end fw-bold text-danger">
+              S/ {{ "%.2f"|format(pedido.total) }}
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5>Acciones</h5>
+
+        {% if session.rol == 'restaurante' and pedido.estado not in
+        ['entregado','cancelado'] %} {% if pedido.estado == 'pendiente' %}
+        <a
+          href="{{ url_for('cambiar_estado', id=pedido.id, nuevo_estado='aceptado') }}"
+          class="btn btn-info w-100 mb-2"
+          >Aceptar pedido</a
+        >
+        {% endif %} {% if pedido.estado == 'aceptado' %}
+        <a
+          href="{{ url_for('cambiar_estado', id=pedido.id, nuevo_estado='preparando') }}"
+          class="btn btn-primary w-100 mb-2"
+          >Empezar a preparar</a
+        >
+        {% endif %}
+        <a
+          href="{{ url_for('cambiar_estado', id=pedido.id, nuevo_estado='cancelado') }}"
+          class="btn btn-outline-danger w-100"
+          onclick="return confirm('¿Cancelar este pedido?');"
+          >Cancelar pedido</a
+        >
+        {% endif %} {% if session.rol == 'cliente' and pedido.estado ==
+        'pendiente' %}
+        <a
+          href="{{ url_for('cambiar_estado', id=pedido.id, nuevo_estado='cancelado') }}"
+          class="btn btn-outline-danger w-100"
+          onclick="return confirm('¿Cancelar este pedido?');"
+          >Cancelar mi pedido</a
+        >
+        {% endif %} {% if pedido.estado == 'entregado' and session.rol ==
+        'cliente' %}
+        <a
+          href="{{ url_for('calificar', pedido_id=pedido.id) }}"
+          {% if pedido.estado == 'entregado' %}
+    <a href="{{ url_for('boleta_pdf', id=pedido.id) }}"
+       class="btn btn-outline-dark w-100 mt-2" target="_blank">
+       📄 Descargar boleta PDF
+    </a>
+{% endif %}
+          class="btn btn-warning w-100"
+          >⭐ Calificar pedido</a
+        >
+        {% elif pedido.estado in ['entregado','cancelado'] %}
+        <p class="text-muted mb-0">Este pedido ya fue {{ pedido.estado }}.</p>
+        {% endif %}
+        <p class="text-muted mb-0">Este pedido ya fue {{ pedido.estado }}.</p>
+        {% endif %}
+      </div>
+    </div>
+    <small class="text-muted d-block mt-2"
+      >⏱️ La página se actualiza cada 15 segundos.</small
+    >
+  </div>
+</div>
+{% endblock %}

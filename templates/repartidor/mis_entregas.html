@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titulo %}Mis entregas{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">📦 Mis entregas</h2>
+
+<h4 class="mb-3">🚴 Activas</h4>
+{% if activos %}
+<div class="row mb-5">
+    {% for p in activos %}
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm border-secondary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h5>Pedido #{{ p.id }}</h5>
+                    <span class="badge bg-secondary">En camino</span>
+                </div>
+                <p class="mb-1"><strong>🏪 Recoger en:</strong> {{ p.restaurante_nombre }}</p>
+                <p class="mb-1"><strong>👤 Entregar a:</strong> {{ p.cliente_nombre }}</p>
+                <p class="mb-1"><strong>📍 Dirección:</strong> {{ p.direccion }}</p>
+                <p class="mb-1"><strong>💰 Total:</strong> S/ {{ "%.2f"|format(p.total) }}</p>
+                <p class="mb-1"><strong>💳 Pago:</strong> {{ p.metodo_pago }}</p>
+                {% if p.notas %}<p class="mb-1 text-warning"><strong>📝 Notas:</strong> {{ p.notas }}</p>{% endif %}
+                <a href="{{ url_for('marcar_entregado', id=p.id) }}"
+                   class="btn btn-success w-100 mt-2"
+                   onclick="return confirm('¿Confirmar entrega?')">Marcar como entregado ✅</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-secondary">No tienes entregas activas.</div>
+{% endif %}
+
+<h4 class="mb-3">📜 Historial</h4>
+{% if historial %}
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr><th>#</th><th>Cliente</th><th>Restaurante</th><th>Total</th><th>Estado</th><th>Fecha</th></tr>
+    </thead>
+    <tbody>
+        {% for p in historial %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.cliente_nombre }}</td>
+            <td>{{ p.restaurante_nombre }}</td>
+            <td>S/ {{ "%.2f"|format(p.total) }}</td>
+            <td>
+                {% if p.estado == 'entregado' %}<span class="badge bg-success">Entregado</span>
+                {% else %}<span class="badge bg-danger">Cancelado</span>{% endif %}
+            </td>
+            <td><small>{{ p.fecha }}</small></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">Aún no tienes entregas completadas.</div>
+{% endif %}
+{% endblock %}

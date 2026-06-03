@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}{% if plato %}Editar plato{% else %}Nuevo plato{% endif %}{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">{% if plato %}✏️ Editar plato{% else %}➕ Nuevo plato{% endif %}</h2>
+
+<form method="POST" enctype="multipart/form-data" class="card p-4 shadow-sm">
+    <div class="mb-3">
+        <label class="form-label">Nombre del plato *</label>
+        <input type="text" name="nombre" class="form-control"
+               value="{{ plato.nombre if plato else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea name="descripcion" class="form-control" rows="3">{{ plato.descripcion if plato else '' }}</textarea>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Precio (S/) *</label>
+            <input type="number" name="precio" step="0.10" min="0.10" class="form-control"
+                   value="{{ plato.precio if plato else '' }}" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Categoría</label>
+            <input type="text" name="categoria" class="form-control"
+                   placeholder="Ej: Entradas, Principales, Bebidas"
+                   value="{{ plato.categoria if plato else '' }}">
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Imagen del plato</label>
+        <input type="file" name="imagen" class="form-control" accept="image/*">
+        {% if plato and plato.imagen %}
+            <small>Actual: {{ plato.imagen }}</small>
+        {% endif %}
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">
+            {% if plato %}Guardar cambios{% else %}Crear plato{% endif %}
+        </button>
+        <a href="{{ url_for('mis_platos') }}" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

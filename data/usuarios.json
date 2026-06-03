@@ -1,0 +1,29 @@
+[
+    {
+        "nombre": "juan",
+        "email": "j@gmail.com",
+        "password": "scrypt:32768:8:1$tfoYa4zr41aB233F$721a1d9b8aaeb7c383599f7f510872bfe71f8257566724795ae763fd49acba29d053e484ecad85dedb9429cb148255db3eaee339862a3c7058d475a12bf76fdc",
+        "rol": "repartidor",
+        "direccion": "n/s",
+        "activo": true,
+        "id": 1
+    },
+    {
+        "nombre": "diego",
+        "email": "d@gmail.com",
+        "password": "scrypt:32768:8:1$CzdfhZKQsFOKB4pr$f1670020e92923a2ba4dbc2177251ac6abf975d2559055f6642a687de5da6867cb608c7056d56c5ebd5c2a7f1c96b29421a99159edcc18330d224e234eb30c71",
+        "rol": "cliente",
+        "direccion": "n/s",
+        "activo": true,
+        "id": 2
+    },
+    {
+        "nombre": "restaurante",
+        "email": "r@gmail.com",
+        "password": "scrypt:32768:8:1$FTGX0P1X7y1Z8pZR$da6cb3b01c8827e0545220e8199a1101ace395226316c360e3bfc36948e5d971b5ff5c159147d90ab880752f4f357d2ebd5289850e3f2569d7daa37990dcbf7a",
+        "rol": "restaurante",
+        "direccion": "n/s",
+        "activo": true,
+        "id": 3
+    }
+]

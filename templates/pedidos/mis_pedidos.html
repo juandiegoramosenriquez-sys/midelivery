@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Mis pedidos{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">📦 Mis pedidos</h2>
+
+{% if pedidos %}
+<div class="row">
+    {% for p in pedidos %}
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h5>Pedido #{{ p.id }}</h5>
+                    {% if p.estado == 'pendiente' %}<span class="badge bg-warning text-dark">Pendiente</span>
+                    {% elif p.estado == 'aceptado' %}<span class="badge bg-info">Aceptado</span>
+                    {% elif p.estado == 'preparando' %}<span class="badge bg-primary">Preparando</span>
+                    {% elif p.estado == 'en_camino' %}<span class="badge bg-secondary">En camino</span>
+                    {% elif p.estado == 'entregado' %}<span class="badge bg-success">Entregado</span>
+                    {% elif p.estado == 'cancelado' %}<span class="badge bg-danger">Cancelado</span>
+                    {% endif %}
+                </div>
+                <p class="mb-1"><strong>{{ p.restaurante_nombre }}</strong></p>
+                <small class="text-muted">{{ p.fecha }}</small>
+                <p class="mt-2 mb-1">Total: <strong class="text-danger">S/ {{ "%.2f"|format(p.total) }}</strong></p>
+                <a href="{{ url_for('ver_pedido', id=p.id) }}" class="btn btn-sm btn-outline-danger">Ver detalle</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">Aún no tienes pedidos.</div>
+{% endif %}
+{% endblock %}

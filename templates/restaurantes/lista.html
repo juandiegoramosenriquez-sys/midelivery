@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Restaurantes{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">🏪 Restaurantes disponibles</h2>
+
+<div class="mb-4">
+    <a href="{{ url_for('lista_restaurantes') }}"
+       class="btn btn-sm {% if not categoria_actual %}btn-danger{% else %}btn-outline-danger{% endif %}">Todas</a>
+    {% for cat in categorias %}
+        <a href="{{ url_for('lista_restaurantes', categoria=cat) }}"
+           class="btn btn-sm {% if categoria_actual == cat %}btn-danger{% else %}btn-outline-danger{% endif %}">{{ cat }}</a>
+    {% endfor %}
+</div>
+
+{% if restaurantes %}
+<div class="row">
+    {% for r in restaurantes %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            {% if r.logo %}
+                <img src="{{ url_for('static', filename='uploads/' + r.logo) }}"
+                     class="card-img-top" style="height:200px;object-fit:cover">
+            {% else %}
+                <div class="bg-secondary text-white text-center py-5">Sin imagen</div>
+            {% endif %}
+            <div class="card-body">
+                {% set stats = promedio_restaurante(r.id) %}
+{% if stats.total > 0 %}
+    <p class="mb-2 small">⭐ {{ stats.promedio }} ({{ stats.total }} reseñas)</p>
+{% endif %}
+
+                <h5 class="card-title">{{ r.nombre }}</h5>
+                <span class="badge bg-danger mb-2">{{ r.categoria }}</span>
+                <p class="card-text small">{{ r.descripcion }}</p>
+                <a href="{{ url_for('ver_restaurante', id=r.id) }}" class="btn btn-danger btn-sm">Ver menú</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">No hay restaurantes disponibles aún.</div>
+{% endif %}
+{% endblock %}

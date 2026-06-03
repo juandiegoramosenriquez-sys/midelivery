@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block titulo %}Mi carrito{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">🛒 Mi carrito</h2>
+
+{% if carrito %}
+    {% if restaurante %}
+        <p class="text-muted">Pedido de: <strong>{{ restaurante.nombre }}</strong></p>
+    {% endif %}
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Plato</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in carrito %}
+                    <tr>
+                        <td>
+                            {% if item.imagen %}
+                                <img src="{{ url_for('static', filename='uploads/' + item.imagen) }}"
+                                     style="width:50px;height:50px;object-fit:cover;border-radius:6px" class="me-2">
+                            {% endif %}
+                            {{ item.nombre }}
+                        </td>
+                        <td>S/ {{ "%.2f"|format(item.precio) }}</td>
+                        <td>
+                            <a href="{{ url_for('cambiar_cantidad', plato_id=item.plato_id, accion='menos') }}"
+                               class="btn btn-sm btn-outline-secondary">−</a>
+                            <span class="mx-2 fw-bold">{{ item.cantidad }}</span>
+                            <a href="{{ url_for('cambiar_cantidad', plato_id=item.plato_id, accion='mas') }}"
+                               class="btn btn-sm btn-outline-secondary">+</a>
+                        </td>
+                        <td class="fw-bold">S/ {{ "%.2f"|format(item.precio * item.cantidad) }}</td>
+                        <td>
+                            <a href="{{ url_for('eliminar_carrito', plato_id=item.plato_id) }}"
+                               class="btn btn-sm btn-danger">🗑️</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="table-light">
+                        <td colspan="3" class="text-end fw-bold fs-5">TOTAL:</td>
+                        <td colspan="2" class="fw-bold fs-5 text-danger">S/ {{ "%.2f"|format(total) }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+        <a href="{{ url_for('vaciar_carrito') }}" class="btn btn-outline-danger"
+           onclick="return confirm('¿Vaciar todo el carrito?')">Vaciar carrito</a>
+        <a href="{{ url_for('checkout') }}" class="btn btn-danger btn-lg">Continuar al pago →</a>
+    </div>
+    <small class="text-muted d-block mt-2">* El botón "Continuar al pago" se activará en la Fase 6.</small>
+
+{% else %}
+    <div class="alert alert-info text-center py-5">
+        <h4>Tu carrito está vacío 😢</h4>
+        <p>Explora los restaurantes y agrega tus platos favoritos.</p>
+        <a href="{{ url_for('lista_restaurantes') }}" class="btn btn-danger">Ver restaurantes</a>
+    </div>
+{% endif %}
+{% endblock %}

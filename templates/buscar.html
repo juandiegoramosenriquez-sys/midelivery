@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titulo %}Búsqueda: {{ q }}{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">🔍 Resultados de: "{{ q }}"</h2>
+
+{% if not q %}
+    <div class="alert alert-info">Escribe algo en la barra de búsqueda.</div>
+{% else %}
+
+    <h4 class="mt-4">🏪 Restaurantes ({{ restaurantes|length }})</h4>
+    {% if restaurantes %}
+    <div class="row mb-4">
+        {% for r in restaurantes %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>{{ r.nombre }}</h5>
+                    <span class="badge bg-danger">{{ r.categoria }}</span>
+                    <p class="small mt-2">{{ r.descripcion }}</p>
+                    <a href="{{ url_for('ver_restaurante', id=r.id) }}" class="btn btn-sm btn-danger">Ver menú</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="text-muted">No se encontraron restaurantes.</p>
+    {% endif %}
+
+    <h4 class="mt-4">🍽️ Platos ({{ platos|length }})</h4>
+    {% if platos %}
+    <div class="row">
+        {% for p in platos %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                {% if p.imagen %}
+                    <img src="{{ url_for('static', filename='uploads/' + p.imagen) }}"
+                         class="card-img-top" style="height:160px;object-fit:cover">
+                {% endif %}
+                <div class="card-body">
+                    <h6>{{ p.nombre }}</h6>
+                    <small class="text-muted">{{ p.restaurante_nombre }}</small>
+                    <p class="fw-bold text-danger mt-2 mb-1">S/ {{ "%.2f"|format(p.precio) }}</p>
+                    <a href="{{ url_for('ver_restaurante', id=p.restaurante_id) }}" class="btn btn-sm btn-outline-danger">Ver restaurante</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="text-muted">No se encontraron platos.</p>
+    {% endif %}
+
+{% endif %}
+{% endblock %}

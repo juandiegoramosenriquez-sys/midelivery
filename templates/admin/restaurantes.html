@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Admin - Restaurantes{% endblock %}
+
+{% block contenido %}
+<h2 class="mb-4">⚙️ Gestión de restaurantes</h2>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Estado</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+        {% for r in restaurantes %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.nombre }}</td>
+            <td>{{ r.categoria }}</td>
+            <td>
+                {% if r.aprobado %}
+                    <span class="badge bg-success">Aprobado</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Pendiente</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if not r.aprobado %}
+                    <a href="{{ url_for('aprobar_restaurante', id=r.id) }}" class="btn btn-sm btn-success">Aprobar</a>
+                {% else %}
+                    <a href="{{ url_for('rechazar_restaurante', id=r.id) }}" class="btn btn-sm btn-warning">Rechazar</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center">No hay restaurantes registrados</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
